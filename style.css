@@ -1,0 +1,560 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    align-items: flex-start;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: background 0.8s ease;
+}
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    row-gap: 32px;
+    padding-top: 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: hsl(198, 49%, 9%);
+    height: 100vh;
+    min-width: 80px;
+    align-items: center;
+    flex-shrink: 0;
+    padding-bottom: 30px;
+}
+
+.icon {
+    border-radius: 10px;
+    padding: 12px;
+    color: rgb(244, 235, 217);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all ease 0.2s;
+}
+
+.icon:hover,
+.icon.active {
+    background-color: hsl(198, 49%, 20%);
+}
+
+#main-content {
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+#location {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgb(235, 216, 216);
+}
+
+#time {
+    font-size: 0.85rem;
+    color: rgb(198, 198, 198);
+}
+
+#input {
+    background-color: hsl(195, 35%, 19%);
+    border-radius: 999px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    width: fit-content;
+}
+
+#input > span {
+    background-color: hsl(195, 35%, 9%);
+    color: #ffffff;
+    padding: 10px 14px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+#input > input {
+    padding: 10px 16px 10px 12px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: rgb(220, 220, 220);
+    font-size: 0.95rem;
+}
+
+#input > input::placeholder {
+    color: hsl(195, 15%, 55%);
+}
+
+
+#search-wrapper {
+    position: relative;
+    margin-left: auto;
+    width: 280px; 
+}
+
+#input {
+    background-color: hsl(195, 35%, 19%);
+    border-radius: 999px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    width: 100%;
+}
+
+#input > input {
+    width: 100%;
+}
+
+/* Floating Dropdown Container */
+#suggestions {
+    position: absolute;
+    top: calc(100% + 8px); /* Sits 8px below the search pill */
+    left: 0;
+    width: 100%;
+    background-color: hsl(198, 45%, 13%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    list-style: none;
+    overflow: hidden;
+    z-index: 200;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(14px);
+}
+
+/* Toggle this class in JS when the input is empty or a city is clicked */
+#suggestions.hidden {
+    display: none;
+}
+
+#suggestions li {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.15s ease;
+}
+
+#suggestions li:last-child {
+    border-bottom: none;
+}
+
+#suggestions li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.city-name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.city-country {
+    font-size: 0.78rem;
+    color: rgb(175, 190, 195);
+    text-align: right;
+}
+
+#suggestions li.no-results {
+    justify-content: center;
+    cursor: default;
+    color: rgb(175, 190, 195);
+    font-size: 0.88rem;
+}
+
+#suggestions li.no-results:hover {
+    background-color: transparent;
+}
+
+
+/* =========================================
+   TWO-COLUMN DASHBOARD LAYOUT
+   ========================================= */
+#dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+#left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+#TempCard {
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.06);
+    width: 100%;
+    backdrop-filter: blur(12px);
+    transition: background-color 0.35s ease, transform 0.28s ease, opacity 0.28s ease;
+}
+
+#temperature,
+.condition,
+#extraDetails,
+#High-low,
+.metric-value,
+.metric-sub,
+#location,
+#time {
+    transition: opacity 0.28s ease, transform 0.28s ease, color 0.3s ease;
+}
+
+#temperature {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.condition {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+#extraDetails {
+    font-size: 0.95rem;
+    color: rgb(198, 198, 198);
+}
+
+#High-low {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: rgb(220, 220, 220);
+}
+
+#High-low > span {
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+#Hour-Temp {
+    display: flex;
+    flex-direction: row;
+    column-gap: 8px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 18px 14px;
+    border-radius: 16px;
+    justify-content: space-between;
+    font-size: 1.35rem;
+    backdrop-filter: blur(12px);
+    overflow-x: auto;
+}
+
+#Hour-Temp > .data {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    padding: 10px 12px;
+    align-items: center;
+    border-radius: 14px;
+    transition: background-color 0.2s ease, opacity 0.28s ease, transform 0.28s ease;
+}
+
+#Hour-Temp > .data:hover {
+    background-color: hsla(0, 0%, 100%, 0.10);
+}
+
+#Hour-Temp > .data > .hour {
+    font-size: 0.8rem;
+    color: rgb(198, 198, 198);
+}
+
+#Day-Temp {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    width: 100%;
+    font-size: 1.35rem;
+}
+
+#Day-Temp > .day-data {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    padding: 14px 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    align-items: center;
+    transition: background-color 0.25s ease, transform 0.25s ease, opacity 0.28s ease;
+}
+
+#Day-Temp > .day-data:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+#Day-Temp > .day-data > .day {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#Day-Temp > .day-data > .Ltemp {
+    font-size: 0.95rem;
+    color: rgb(196, 196, 195);
+}
+
+/* =========================================
+   RIGHT COLUMN (2x3 METRICS GRID)
+   ========================================= */
+#right-column {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.metric-card {
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background-color 0.3s ease, transform 0.28s ease, opacity 0.28s ease;
+}
+
+.metric-card:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+}
+
+.metric-header {
+    font-size: 0.95rem;
+    color: rgb(210, 220, 225);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.metric-sub {
+    font-size: 0.82rem;
+    color: rgb(185, 195, 200);
+}
+
+/* Wind Compass Dial */
+.metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.compass-dial {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 255, 255, 0.3);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.compass-n {
+    position: absolute;
+    top: 3px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.compass-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transform: rotate(-90deg);
+    color: #ffffff;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* UV Index Slider */
+.uv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.uv-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4ade80 0%, #facc15 35%, #f97316 62%, #ef4444 82%, #a855f7 100%);
+    position: relative;
+}
+
+.uv-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #1e293b;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 0%;
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+/* Air Quality Badge & Bar */
+.aqi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.aqi-badge {
+    background-color: rgba(74, 222, 128, 0.18);
+    color: #86efac;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.aqi-bar {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.aqi-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #4ade80;
+    border-radius: 999px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+}
+
+/* Sunrise & Sunset Arc */
+.sun-arc-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.sun-svg {
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    overflow: visible;
+}
+
+#sun-dot {
+    transition: cx 0.65s cubic-bezier(0.22, 1, 0.36, 1), cy 0.65s cubic-bezier(0.22, 1, 0.36, 1), fill 0.4s ease, opacity 0.4s ease;
+}
+
+/* Smooth Data Update Fade State */
+#dashboard-grid.is-updating #TempCard,
+#dashboard-grid.is-updating #Hour-Temp .data,
+#dashboard-grid.is-updating #Day-Temp .day-data,
+#dashboard-grid.is-updating .metric-card,
+#top-bar.is-updating #details {
+    opacity: 0.45;
+    transform: translateY(3px);
+}
+
+.status-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background-color: hsla(198, 45%, 14%, 0.95);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    z-index: 300;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.status-toast.hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+}
+
+.sun-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: rgb(200, 210, 215);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media (max-width: 1100px) {
+    #dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #right-column {
+        grid-template-columns: 1fr;
+    }
+    #Day-Temp {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
